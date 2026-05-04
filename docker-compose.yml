@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: belajar-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: bismillah@37
+      POSTGRES_DB: belajar_microservices
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./user-service/.env
+    depends_on:
+      - postgres
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./product-service/.env
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - user-service
+      - product-service
+
+volumes:
+  postgres_data:

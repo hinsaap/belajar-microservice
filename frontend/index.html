@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Frontend Microservice</title>
+</head>
+<body>
+
+  <h1>Data User</h1>
+  <button onclick="ambilDataUser()">Load Users</button>
+  <ul id="userList"></ul>
+
+  <h3>Tambah User</h3>
+  <input type="text" id="userName" placeholder="Nama">
+  <input type="email" id="userEmail" placeholder="Email">
+  <button onclick="tambahUser()">Tambah User</button>
+
+  <hr>
+
+  <h1>Data Product</h1>
+  <button onclick="ambilDataProduct()">Load Products</button>
+  <ul id="productList"></ul>
+
+  <h3>Tambah Product</h3>
+  <input type="text" id="productName" placeholder="Nama Product">
+  <input type="number" id="productPrice" placeholder="Harga">
+  <button onclick="tambahProduct()">Tambah Product</button>
+
+  <script>
+    // GET USERS
+    async function ambilDataUser() {
+      const response = await fetch("http://localhost:3001/users");
+      const users = await response.json();
+
+      const userList = document.getElementById("userList");
+      userList.innerHTML = "";
+
+      users.forEach(user => {
+        const li = document.createElement("li");
+        li.textContent = user.name + " (" + user.email + ")";
+        userList.appendChild(li);
+      });
+    }
+
+    // POST USER
+    async function tambahUser() {
+      const name = document.getElementById("userName").value;
+      const email = document.getElementById("userEmail").value;
+
+      await fetch("http://localhost:3001/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email })
+      });
+
+      ambilDataUser(); // refresh list
+    }
+
+    // GET PRODUCTS
+    async function ambilDataProduct() {
+      const response = await fetch("http://localhost:3002/products");
+      const products = await response.json();
+
+      const productList = document.getElementById("productList");
+      productList.innerHTML = "";
+
+      products.forEach(product => {
+        const li = document.createElement("li");
+        li.textContent = product.name + " - Rp " + product.price;
+        productList.appendChild(li);
+      });
+    }
+
+    // POST PRODUCT
+    async function tambahProduct() {
+      const name = document.getElementById("productName").value;
+      const price = document.getElementById("productPrice").value;
+
+      await fetch("http://localhost:3002/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, price })
+      });
+
+      ambilDataProduct(); // refresh list
+    }
+  </script>
+
+</body>
+</html>
