@@ -9,46 +9,88 @@ on:
       - main
 
 jobs:
-  user-service:
+  user-service-test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: bismillah@37
+          POSTGRES_DB: belajar_microservices
+        ports:
+          - 5432:5432
 
     defaults:
       run:
         working-directory: user-service
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - run: npm install
 
-      - name: Check user service
-        run: node -c index.js
+      - name: Prepare database
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "CREATE TABLE users (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL);"
+          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "INSERT INTO users (name, email) VALUES ('Budi', 'budi@mail.com');"
 
-  product-service:
+      - name: Run user tests
+        env:
+          DB_USER: postgres
+          DB_HOST: localhost
+          DB_NAME: belajar_microservices
+          DB_PASSWORD: bismillah@37
+          DB_PORT: 5432
+          PORT: 3001
+        run: npm test
+
+  product-service-test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: bismillah@37
+          POSTGRES_DB: belajar_microservices
+        ports:
+          - 5432:5432
 
     defaults:
       run:
         working-directory: product-service
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - run: npm install
 
-      - name: Check product service
-        run: node -c index.js
+      - name: Prepare database
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "CREATE TABLE products (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, price INTEGER NOT NULL);"
+          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "INSERT INTO products (name, price) VALUES ('Laptop', 10000000);"
+
+      - name: Run product tests
+        env:
+          DB_USER: postgres
+          DB_HOST: localhost
+          DB_NAME: belajar_microservices
+          DB_PASSWORD: bismillah@37
+          DB_PORT: 5432
+          PORT: 3002
+        run: npm test

@@ -54,6 +54,10 @@ app.post("/users", async (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-  console.log(`User Service jalan di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`User Service jalan di http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

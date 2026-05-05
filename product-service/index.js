@@ -54,6 +54,10 @@ app.post("/products", async (req, res) => {
 
 const PORT = process.env.PORT || 3002;
 
-app.listen(PORT, () => {
-  console.log(`Product Service jalan di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Product Service jalan di http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
