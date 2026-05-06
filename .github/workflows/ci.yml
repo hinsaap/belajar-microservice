@@ -39,8 +39,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
-          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "CREATE TABLE users (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL);"
-          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "INSERT INTO users (name, email) VALUES ('Budi', 'budi@mail.com');"
+          PGPASSWORD=bismillah@37 psql -h localhost -U postgres -d belajar_microservices -c "CREATE TABLE users (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL);"
+          PGPASSWORD=bismillah@37 psql -h localhost -U postgres -d belajar_microservices -c "INSERT INTO users (name, email) VALUES ('Budi', 'budi@mail.com');"
 
       - name: Run user tests
         env:
@@ -82,8 +82,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
-          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "CREATE TABLE products (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, price INTEGER NOT NULL);"
-          PGPASSWORD=password psql -h localhost -U postgres -d belajar_microservice -c "INSERT INTO products (name, price) VALUES ('Laptop', 10000000);"
+          PGPASSWORD=bismillah@37 psql -h localhost -U postgres -d belajar_microservices -c "CREATE TABLE products (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, price INTEGER NOT NULL);"
+          PGPASSWORD=bismillah@37 psql -h localhost -U postgres -d belajar_microservices -c "INSERT INTO products (name, price) VALUES ('Laptop', 10000000);"
 
       - name: Run product tests
         env:
